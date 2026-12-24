@@ -16,11 +16,11 @@ host = "rexec"
 
 [env]
 
-# Carried over verbatim from the effective v0.1.3 [env] table. The
-# "{remote_cache}" placeholder is still a schema-1 surface and is still expanded
-# at activation time against the worker-reported cache root, so the value keeps
-# the interpreter environment outside the disposable worktree exactly as before.
-UV_PROJECT_ENVIRONMENT = "{remote_cache}/python-env"
+# Keeps the interpreter environment outside the disposable worktree, in this
+# workspace's own directory. Do not use "{remote_cache}" here: that root is shared
+# by every repository on the worker, so another project's `uv sync` replaced
+# packages in it between two commands (2026-12-24).
+UV_PROJECT_ENVIRONMENT = "{remote_state}/python-env"
 
 [provision.debian]
 
